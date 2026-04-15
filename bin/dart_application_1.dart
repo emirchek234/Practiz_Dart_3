@@ -5,6 +5,7 @@
 import 'dart:io';
 import 'dart:math';
 import 'dart:convert';
+import 'package:characters/characters.dart';
 
 void main() {
   // int a = 6;
@@ -817,51 +818,51 @@ void main() {
   var random = Random();
   var mood = Mood.values[random.nextInt(Mood.values.length)];
 
-  print(
-    "Привет, $name Твое настроение: ${mood.emoji} ${mood.description}"
-    "(энергия: ${mood.energy}/10)",
-  );
+  print("Привет, $name Твое настроение: ${mood.emoji} ${mood.description} (энергия: ${mood.energy}/10)");
 
   var code = mood.emoji.runes.first;
   var hex = code.toRadixString(16);
 
   print("Юникод эмодзи: U+$hex");
-  print("Хотите просмотреть сложные эмодзи?: ");
-  var answer = stdin.readLineSync();
 
-  if (answer == "y") {
+  print("Хотите просмотреть сложные эмодзи?: (y/n)");
+  var ans = stdin.readLineSync();
+
+  if (ans == "y") {
     print("Введите комбинацию эмодзи: ");
     var text = stdin.readLineSync(encoding: utf8) ?? "";
 
-    print('Анализ строки "$text":\n');
+    print('Анализ строки "$text":');
 
-    print("16битный: ${text.length}");
+    print("16-битный: ${text.length}");
     print("Кодовых точек: ${text.runes.length}");
-    print("Реальных символов: ${text.runes.length}\n");
+    print("Реальных символов: ${text.characters.length}");
 
     print("Подробный вывод юникода:");
 
     var i = 1;
     for (var rune in text.runes) {
       var symbol = String.fromCharCode(rune);
-      var unicode = "U+${rune.toRadixString(16).toUpperCase().padLeft(6, '0')}";
+      var unicode = "U+${rune.toRadixString(16).toUpperCase().padLeft(6, "0")}";
 
       print("Символ $i: $symbol ($unicode)");
       i++;
     }
-  } else if (answer == "n") {
-    print("Ну пока");
+  } else if (ans == "n") {
+    print("Программа завершена!");
   } else {
-    print("Введи чтото други");
+    print("ты должен ввести y/n");
+
   }
+
 }
 
 enum Mood {
-  happy("\u{1F600}", "радостни", 10),
-  cool("\u{1F60E}", "взволнованни", 10),
-  sad("\u{1F622}", "грустни", 1),
-  angry("\u{1F620}", "зли", 7),
-  sleepy("\u{1F62A}", "сонни", 0);
+  happy("\u{1F600}", "радостный", 10),
+  cool("\u{1F60E}", "Крутой", 10),
+  sad("\u{1F622}", "грустный", 1),
+  angry("\u{1F620}", "злой", 7),
+  sleepy("\u{1F62A}", "сонный", 0);
 
   final String emoji;
   final String description;
